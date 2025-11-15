@@ -10,7 +10,7 @@ async function   update() {
     const user = {
         userId: currentName.userId,
         gmail: mail.value,
-        userfirstname: userfirstname.value,
+        userFirstName: userfirstname.value,
         userlastname: userlastname.value,
         password: password.value
     };
@@ -27,10 +27,5 @@ async function   update() {
             },
             body:  JSON.stringify(user)
         });
-    alert("השינויים עודכנו 1");
-   // updateDiv(userfirstname.value);
+    name.textContent = user.userFirstName;
 }
-//function updateDiv(string r) {
-//    const t = document.querySelector(".name")
-//    t.textContent = r;
-//}
