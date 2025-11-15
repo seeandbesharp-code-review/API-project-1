@@ -3,37 +3,47 @@ async function signUp() {
     const mail = document.querySelector("#newUserName")
     const userfirstname = document.querySelector("#newFirstName")
     const userlastname = document.querySelector("#newLastName")
-    const password = document.querySelector("#newPassword")
+    const passwordd = document.querySelector("#newPassword")
     const user = {
         userId: 1,
         gmail: mail.value,
         userfirstname: userfirstname.value,
         userlastname: userlastname.value,
-        password: password.value
-    };
-    const response = await fetch('api/users',
+        password:
         {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(user)
-        });
+            Password: passwordd.value,
+            Strength:100
+         }
+    };
 
-    if (response.status === 201) {
-        alert("ברוך הבא");
-    }
+          const response = await fetch('api/users',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(user)
+            });
+
+        if (response.status === 201) {
+            alert("ברוך הבא");
+        }
+    
 };
 
 async function signIn() {
     const mail = document.querySelector(".userName")
-    const password = document.querySelector(".password")
+    const passwordd = document.querySelector(".password")
     const user = {
         userId: -15,
         gmail: mail.value,
         userfirstname: "",
         userlastname: "",
-        password: password.value
+        password:
+        {
+            Password: passwordd.value,
+            Strength: 100
+        }
     };
     const response = await fetch('api/users/Login',
         {
@@ -63,7 +73,7 @@ function openSignUp() {
 };
 
 
-async function checkStrength() {
+async function colorDrawing() {
     console.log("login.js loaded");
     const p = document.querySelector("#newPassword");
     const strengthElement = document.querySelector("progress");
@@ -71,6 +81,18 @@ async function checkStrength() {
         Password: p.value,
         Strength: 100
     };
+    const response = await checkStrength(newPassword);
+    data =await response.json()
+    if (response.status === 200) {
+         strengthElement.value = data.strength + 1;
+    }
+    else {
+        strengthElement.value = 0;
+    }
+}
+
+
+async function checkStrength(newPassword) {
     const response = await fetch('api/password/pass',
         {
             method: 'POST',
@@ -79,16 +101,5 @@ async function checkStrength() {
             },
             body: JSON.stringify(newPassword)
         });
-    console.log("login.js loaded 2");
-   
-    const data = await response.json();
-    console.log(data.strength);
-    if (response.status === 200) {
-        strengthElement.value = data.strength+1;
-    }
-    else {
-        strengthElement.value = 0;
-    }
-
+    return response;
 };
-

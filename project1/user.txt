@@ -1,6 +1,10 @@
-{"UserId":1,"Gmail":"t@t","UserFirstName":"ddd","Userlastname":"ddd","Password":"123"}
-{"UserId":2,"Gmail":"tehila@t","UserFirstName":"tehilaa","Userlastname":"ref","Password":"123"}
-{"UserId":3,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"\u05D9\u05DF\u05DA\u05D2\u05E7\u05D3","Password":"123"}
-{"UserId":4,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"\u05D9\u05DF\u05DA\u05D2\u05E7\u05D3","Password":"123"}
-{"UserId":5,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":"123"}
-{"UserId":6,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":"123"}
+{"UserId":1,"Gmail":"tehila@t","UserFirstName":"hildeshaimer","Userlastname":"ref","Password":{"Password":"1","Strength":100}}
+{"UserId":2,"Gmail":"tehila@t","UserFirstName":"hildeshaimer","Userlastname":"ref","Password":{"Password":"123","Strength":100}}
+{"UserId":3,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":{"Password":"1","Strength":0}}
+{"UserId":4,"Gmail":"tehila@t","UserFirstName":"hildeshaimer","Userlastname":"gggggg","Password":{"Password":"1","Strength":100}}
+{"UserId":5,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":{"Password":"1","Strength":0}}
+{"UserId":6,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":{"Password":"12345","Strength":0}}
+{"UserId":7,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":{"Password":"12345T","Strength":0}}
+{"UserId":8,"Gmail":"tehila@t","UserFirstName":"tehila","Userlastname":"hildeshaim","Password":{"Password":"12345TT!","Strength":1}}
+{"UserId":9,"Gmail":"tehila@t","UserFirstName":"hildeshaimer","Userlastname":"gggggg","Password":{"Password":"123","Strength":100}}
+{"UserId":10,"Gmail":"tehila@t","UserFirstName":"\u05EA\u05D4\u05D9\u05DC\u05D4\u05EA","Userlastname":"gggggg","Password":{"Password":"TEHILA5678","Strength":3}}

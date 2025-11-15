@@ -6,17 +6,19 @@ async function   update() {
     const mail = document.querySelector("#userName")
     const userfirstname = document.querySelector("#firstName")
     const userlastname = document.querySelector("#lastName")
-    const password = document.querySelector("#password")
+    const passwordd = document.querySelector("#password")
     const user = {
         userId: currentName.userId,
         gmail: mail.value,
         userFirstName: userfirstname.value,
         userlastname: userlastname.value,
-        password: password.value
+        password: {
+            Password: passwordd.value,
+            Strength:100
+        }
     };
 
-    const userJson = await JSON.stringify(user)
-    sessionStorage.setItem("mySessionStore", userJson)
+
     
     const response = await fetch(`api/users/${user.userId}`,
         {
@@ -27,5 +29,14 @@ async function   update() {
             },
             body:  JSON.stringify(user)
         });
-    name.textContent = user.userFirstName;
+    if (response.ok) { 
+        const data = await response.json();
+        sessionStorage.setItem("mySessionStore", JSON.stringify(data));
+        name.textContent = data.userFirstName;
+        alert("העדכון הצליח!");
+    }
+    else { 
+        const errorText = await response.text();
+        alert("עדכון נכשל: " + errorText);
+    }
 }

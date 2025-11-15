@@ -34,10 +34,10 @@ namespace Repository
                     if (user.UserId == id)
                         return user;
                 }
-                return null;
-            }
+                        return null;
+                }
         }
-        public User addNewUser( User user)
+        public User AddNewUser( User user)
         {
             int numberOfUsers = System.IO.File.ReadLines(_filePath).Count();
             user.UserId = (int)(numberOfUsers + 1);
@@ -46,15 +46,15 @@ namespace Repository
             return  user;
         }
 
-        public User? Login( User value)
+        public User? Login(User value)
         {
             using (StreamReader reader = System.IO.File.OpenText(_filePath))
-            {
+            {   
                 string? currentUserInFile;
                 while ((currentUserInFile = reader.ReadLine()) != null)
                 {
                     User user = JsonSerializer.Deserialize<User>(currentUserInFile);
-                    if (user.Gmail == value.Gmail && user.Password == value.Password)
+                    if (user.Gmail == value.Gmail && user.Password.Password == value.Password.Password)
                         return user;
                 }
             }
@@ -74,7 +74,6 @@ namespace Repository
                         textToReplace = currentUserInFile;
                 }
             }
-
             if (textToReplace != string.Empty)
             {
                 string text = System.IO.File.ReadAllText(_filePath);

@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using UserModel;
 using Repository;
+using Model;
 namespace Services
 {
 
@@ -16,9 +17,17 @@ namespace Services
         {
             return r.GetUserById(id);
         }
-        public User addNewUser(User user)
+
+        public User AddNewUser(User user)
         {
-            return r.addNewUser(user);
+            PasswordService p = new PasswordService();
+            PassWord d = p.getStrengthByPassword(user.Password);
+            user.Password.Strength = d.Strength;
+            if(d.Strength>=2)
+            {
+                return r.AddNewUser(user);
+            }
+            return null;
         }
 
         public User? Login(User value)
@@ -27,7 +36,14 @@ namespace Services
         }
         public User update(int id, User value)
         {
-            return r.update(id, value);
+            PasswordService p = new PasswordService();
+            PassWord d = p.getStrengthByPassword(value.Password);
+            value.Password.Strength = d.Strength;
+            if (d.Strength >=2)
+            {
+                return r.update(id,value);
+            }
+            return null;
         }
         public void Delete(int id)
         {

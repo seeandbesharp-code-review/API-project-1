@@ -39,19 +39,23 @@ namespace project1.Controllers
         // POST api/<users>
 
         [HttpPost]
-        public CreatedAtActionResult Post([FromBody] User user)
+        public ActionResult<User> Post([FromBody] User user)
         {
 
-          User res= _s.addNewUser(user);
-            return CreatedAtAction(nameof(Get), new { id = user.UserId }, res);
+            User res = _s.AddNewUser(user);
+            if (res!=null)
+            {
+                return CreatedAtAction(nameof(Get), new { id = user.UserId }, res);
+            }
+            else
+                return BadRequest();
         }
-
 
         //POST
         [HttpPost("Login")]
         public ActionResult<User> Login([FromBody] User user)
         {
-           User res = _s.Login(user);
+            User res = _s.Login(user);
             if(res!=null)
             {
                 return Ok(res);
@@ -64,10 +68,15 @@ namespace project1.Controllers
 
         // PUT api/<users>/5
         [HttpPut("{id}")]
-        public CreatedAtActionResult Put(int id, [FromBody] User value)
+        public ActionResult<User> Put(int id, [FromBody] User value)
         {
-           User res=_s.update(id, value);
-            return CreatedAtAction(nameof(Get), new { id = value.UserId }, res);
+            User res = _s.update(id, value);
+            if (res!= null)
+            {
+                return CreatedAtAction(nameof(Get), new { id = value.UserId }, res);
+            }
+            else
+                return BadRequest();  
         }
 
         // DELETE api/<users>/5

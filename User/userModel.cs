@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Model;
+using System.ComponentModel.DataAnnotations;
 
 namespace UserModel
 {
@@ -13,7 +14,7 @@ namespace UserModel
             [StringLength(20, ErrorMessage = "name length cant be more than 10.")]
             public string? Userlastname { get; set; }
             [Required]
-            public string? Password { get; set; }
+            public PassWord? Password { get; set; }
 
         
     }
