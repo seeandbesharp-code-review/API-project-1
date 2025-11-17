@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    public class PasswordService
+    public class PasswordService : IPasswordService
     {
         public PassWord getStrengthByPassword(PassWord p)
         {

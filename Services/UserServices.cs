@@ -5,17 +5,21 @@ using Model;
 namespace Services
 {
 
-
-    public class UserServices
+    public class UserServices : IUserServices
     {
-        UserRepository r=new UserRepository();
+        IUserRepository _r;
+        public UserServices(IUserRepository i)
+        {
+            _r = i;
+        }
+
         public IEnumerable<User> GetUsers()
         {
-            return r.GetUsers();
+            return _r.GetUsers();
         }
         public User? GetUserById(int id)
         {
-            return r.GetUserById(id);
+            return _r.GetUserById(id);
         }
 
         public User AddNewUser(User user)
@@ -23,31 +27,31 @@ namespace Services
             PasswordService p = new PasswordService();
             PassWord d = p.getStrengthByPassword(user.Password);
             user.Password.Strength = d.Strength;
-            if(d.Strength>=2)
+            if (d.Strength >= 1)
             {
-                return r.AddNewUser(user);
+                return _r.AddNewUser(user);
             }
             return null;
         }
 
         public User? Login(User value)
         {
-            return r.Login(value);
+            return _r.Login(value);
         }
         public User update(int id, User value)
         {
             PasswordService p = new PasswordService();
             PassWord d = p.getStrengthByPassword(value.Password);
             value.Password.Strength = d.Strength;
-            if (d.Strength >=2)
+            if (d.Strength >= 1)
             {
-                return r.update(id,value);
+                return _r.update(id, value);
             }
             return null;
         }
         public void Delete(int id)
         {
-           r.Delete(id);
+            _r.Delete(id);
         }
 
     }

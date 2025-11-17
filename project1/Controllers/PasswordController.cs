@@ -9,13 +9,17 @@ namespace Api.Controllers
     [ApiController]
     public class PasswordController : ControllerBase
     {
+        IPasswordService _p;
+        public PasswordController(IPasswordService ip)
+        {
+            _p = ip;
+        }
         // GET: api/<PasswordController>
         [HttpGet]
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
         }
-        PasswordService _p = new PasswordService();
         // GET api/<PasswordController>/5
         [HttpGet("{id}")]
         public PassWord Get(PassWord p)
