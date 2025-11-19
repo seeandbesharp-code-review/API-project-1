@@ -4,6 +4,6 @@ namespace Services
 {
     public interface IPasswordService
     {
-        PassWord getStrengthByPassword(PassWord p);
+        PassWord GetStrengthByPassword(PassWord p);
     }
 }

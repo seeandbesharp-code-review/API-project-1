@@ -9,6 +9,6 @@ namespace Repository
         User? GetUserById(int id);
         IEnumerable<User> GetUsers();
         User? Login(User value);
-        User update(int id, User value);
+        User Update(int id, User value);
     }
 }

@@ -10,7 +10,7 @@ namespace Services
 {
     public class PasswordService : IPasswordService
     {
-        public PassWord getStrengthByPassword(PassWord p)
+        public PassWord GetStrengthByPassword(PassWord p)
         {
 
             var result = Zxcvbn.Core.EvaluatePassword(p.Password);

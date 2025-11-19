@@ -4,22 +4,18 @@ using System.Collections.Specialized;
 using System.Text.Json;
 using UserModel;
 using Services;
-using static project1.Controllers.Userscontroller;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace project1.Controllers
 {
-
     [Route("api/[controller]")]
     [ApiController]
-    public class Userscontroller : ControllerBase
+    public class UsersController : ControllerBase
     {
-
-        IUserServices _s;
-        public Userscontroller(IUserServices l)
+        private readonly IUserServices _userService;
+        
+        public UsersController(IUserServices userService)
         {
-            _s = l;
+            _userService = userService;
         }
        
 
@@ -27,7 +23,7 @@ namespace project1.Controllers
         [HttpGet]
         public IEnumerable<User> Get()
         {
-            return _s.GetUsers();
+            return _userService.GetUsers();
         }
  
 
@@ -35,12 +31,12 @@ namespace project1.Controllers
         [HttpGet("{id}")]
         public ActionResult<User> Get(int id)
         {
-           User user= _s.GetUserById(id);
-            if (user!=null)
+           User user = _userService.GetUserById(id);
+            if (user != null)
             {
                 return Ok(user);
             }       
-          return NoContent();
+          return NotFound();
         }
         // POST api/<users>
 
@@ -48,8 +44,8 @@ namespace project1.Controllers
         public ActionResult<User> Post([FromBody] User user)
         {
 
-            User res = _s.AddNewUser(user);
-            if (res!=null)
+            User res = _userService.AddNewUser(user);
+            if (res != null)
             {
                 return CreatedAtAction(nameof(Get), new { id = user.UserId }, res);
             }
@@ -61,8 +57,8 @@ namespace project1.Controllers
         [HttpPost("Login")]
         public ActionResult<User> Login([FromBody] User user)
         {
-            User res = _s.Login(user);
-            if(res!=null)
+            User res = _userService.Login(user);
+            if(res != null)
             {
                 return Ok(res);
             }
@@ -76,10 +72,10 @@ namespace project1.Controllers
         [HttpPut("{id}")]
         public ActionResult<User> Put(int id, [FromBody] User value)
         {
-            User res = _s.update(id, value);
-            if (res!= null)
+            User res = _userService.Update(id, value);
+            if (res != null)
             {
-                return CreatedAtAction(nameof(Get), new { id = value.UserId }, res);
+                return Ok(res);
             }
             else
                 return BadRequest();  

@@ -1,13 +1,12 @@
 ﻿using System.Collections.Specialized;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using System.Text.Json;
 using UserModel;
 namespace Repository
 {
     public class UserRepository : IUserRepository
     {
-        string _filePath = "user.txt";
+        private readonly string _filePath = "user.txt";
         public IEnumerable<User> GetUsers()
         {
             List<User> list = new List<User>();
@@ -61,7 +60,7 @@ namespace Repository
             return null;
         }
 
-        public User update(int id, User value)
+        public User Update(int id, User value)
         {
             string textToReplace = string.Empty;
             using (StreamReader reader = System.IO.File.OpenText(_filePath))

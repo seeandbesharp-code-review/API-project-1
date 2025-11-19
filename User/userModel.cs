@@ -9,10 +9,10 @@ namespace UserModel
             [EmailAddress]
             [Required]
             public string? Gmail { get; set; }
-            [StringLength(20, ErrorMessage = ("name length cant be more than 10."))]
+            [StringLength(20, ErrorMessage = "name length cant be more than 10.")]
             public string? UserFirstName { get; set; }
             [StringLength(20, ErrorMessage = "name length cant be more than 10.")]
-            public string? Userlastname { get; set; }
+            public string? UserLastName { get; set; }
             [Required]
             public PassWord? Password { get; set; }
 

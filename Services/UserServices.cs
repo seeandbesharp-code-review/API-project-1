@@ -25,7 +25,7 @@ namespace Services
         public User AddNewUser(User user)
         {
             PasswordService p = new PasswordService();
-            PassWord d = p.getStrengthByPassword(user.Password);
+            PassWord d = p.GetStrengthByPassword(user.Password);
             user.Password.Strength = d.Strength;
             if (d.Strength >= 1)
             {
@@ -38,14 +38,14 @@ namespace Services
         {
             return _r.Login(value);
         }
-        public User update(int id, User value)
+        public User Update(int id, User value)
         {
             PasswordService p = new PasswordService();
-            PassWord d = p.getStrengthByPassword(value.Password);
+            PassWord d = p.GetStrengthByPassword(value.Password);
             value.Password.Strength = d.Strength;
             if (d.Strength >= 1)
             {
-                return _r.update(id, value);
+                return _r.Update(id, value);
             }
             return null;
         }
