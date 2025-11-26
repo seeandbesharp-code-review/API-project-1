@@ -7,7 +7,7 @@ namespace Repository
 {
     public class UserRepository : IUserRepository
     {
-        string _filePath = "user.txt";
+        private readonly string _filePath = Path.Combine(Directory.GetCurrentDirectory(), "user.txt");
         public IEnumerable<User> GetUsers()
         {
             List<User> list = new List<User>();

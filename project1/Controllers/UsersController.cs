@@ -16,10 +16,10 @@ namespace project1.Controllers
     public class Userscontroller : ControllerBase
     {
 
-        IUserServices _s;
+        private readonly IUserServices _userService;
         public Userscontroller(IUserServices l)
         {
-            _s = l;
+            _userService = l;
         }
        
 
@@ -27,7 +27,7 @@ namespace project1.Controllers
         [HttpGet]
         public IEnumerable<User> Get()
         {
-            return _s.GetUsers();
+            return _userService.GetUsers();
         }
  
 
@@ -35,12 +35,12 @@ namespace project1.Controllers
         [HttpGet("{id}")]
         public ActionResult<User> Get(int id)
         {
-           User user= _s.GetUserById(id);
+           User user= _userService.GetUserById(id);
             if (user!=null)
             {
                 return Ok(user);
             }       
-          return NoContent();
+          return NotFound();
         }
         // POST api/<users>
 
@@ -48,20 +48,20 @@ namespace project1.Controllers
         public ActionResult<User> Post([FromBody] User user)
         {
 
-            User res = _s.AddNewUser(user);
+            User res = _userService.AddNewUser(user);
             if (res!=null)
             {
                 return CreatedAtAction(nameof(Get), new { id = user.UserId }, res);
             }
             else
-                return BadRequest();
+                return BadRequest("Password is not strong enough");
         }
 
         //POST
         [HttpPost("Login")]
         public ActionResult<User> Login([FromBody] User user)
         {
-            User res = _s.Login(user);
+            User res = _userService.Login(user);
             if(res!=null)
             {
                 return Ok(res);
@@ -74,21 +74,16 @@ namespace project1.Controllers
 
         // PUT api/<users>/5
         [HttpPut("{id}")]
-        public ActionResult<User> Put(int id, [FromBody] User value)
+        public IActionResult Put(int id, [FromBody] User value)
         {
-            User res = _s.update(id, value);
+            User res = _userService.update(id, value);
             if (res!= null)
             {
-                return CreatedAtAction(nameof(Get), new { id = value.UserId }, res);
+                return NoContent();
             }
             else
-                return BadRequest();  
+                return BadRequest("Password is not strong enough");  
         }
 
-        // DELETE api/<users>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
     }
 }
