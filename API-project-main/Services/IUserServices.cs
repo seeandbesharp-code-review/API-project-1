@@ -7,7 +7,7 @@ namespace Services
         Task<User> AddNewUser(User user);
         void Delete(int id);
         Task<User?> GetUserById(int id);
-        IEnumerable<User> GetUsers();
+        Task<IEnumerable<User>> GetUsers();
         Task<User?> Login(User value);
         Task<User> update(int id, User value);
     }

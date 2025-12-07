@@ -25,9 +25,8 @@ namespace project1.Controllers
         [HttpGet]
         public async Task<IEnumerable<User>> Get()
         {
-            return _s.GetUsers();
+            return await _s.GetUsers();
         }
- 
 
         // GET api/<users>/5
         [HttpGet("{id}")]
