@@ -23,7 +23,7 @@ namespace project1.Controllers
 
         //GET: api/<users>
         [HttpGet]
-        public IEnumerable<User> Get()
+        public async Task<IEnumerable<User>> Get()
         {
             return _s.GetUsers();
         }
@@ -49,7 +49,7 @@ namespace project1.Controllers
             User res = await _s.AddNewUser(user);
             if (res!=null)
             {
-                return CreatedAtAction(nameof(Get), new { id = user.UserId }, res);
+                return CreatedAtAction(nameof(Get), new { id = res.UserId }, res);
             }
             else
                 return BadRequest();

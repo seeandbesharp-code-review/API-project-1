@@ -1,24 +1,35 @@
 ﻿using FluentAssertions.Common;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Repository;
 using Repository.Models;
 using Services;
-
+using Model;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<myDBContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDBConnection"));
 });
-
-
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 builder.Services.AddScoped<IUserServices,UserServices>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "My API V1");
+    });
+}
+
 
 // Configure the HTTP request pipeline.
 app.UseHttpsRedirection();

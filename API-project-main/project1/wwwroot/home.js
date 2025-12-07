@@ -13,22 +13,23 @@ async function   update() {
         userFirstName: userfirstname.value,
         userlastname: userlastname.value,  
             Password: passwordd.value
-        }  
+    }  
     const response = await fetch(`api/users/${user.userId}`,
         {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
-
             },
             body:  JSON.stringify(user)
         });
+    
     if (response.ok) { 
         const data = await response.json();
         sessionStorage.setItem("mySessionStore", JSON.stringify(data));
         name.textContent = data.userFirstName;
         alert("העדכון הצליח!");
     }
+
     else { 
         const errorText = await response.text();
         alert("עדכון נכשל: " + errorText);
