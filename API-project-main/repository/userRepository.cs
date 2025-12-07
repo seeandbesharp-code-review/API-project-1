@@ -1,7 +1,8 @@
-﻿using System.Collections.Specialized;
+﻿using Microsoft.EntityFrameworkCore;
+using Repository.Models;
+using System.Collections.Specialized;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using Repository.Models;
 
 namespace Repository
 {
@@ -13,9 +14,9 @@ namespace Repository
             this.dbContext = dbContext;
         }
 
-        public IEnumerable<User> GetUsers()
+        public async Task<List<User>> GetUsers()
         {
-            return dbContext.Users.ToList();
+            return await dbContext.Users.ToListAsync();
         }
 
         public async  Task<User?> GetUserById(int id)

@@ -13,9 +13,9 @@ namespace Services
         {
             _r = i;
         }
-        public IEnumerable<User> GetUsers()
+        public  async Task<IEnumerable<User>> GetUsers()
         {
-            return _r.GetUsers();
+            return await _r.GetUsers();
         }
         public async Task<User?> GetUserById(int id)
         {
