@@ -18,7 +18,7 @@ namespace Services
 
     public async Task<IEnumerable<Product>> GetProducts(int[]? categoryId, int? minPrice, int? maxPrice, int? limit, int? page, Boolean desc)
     {
-      return await _r.GetProducts();
+            return await _r.GetProducts(categoryId, minPrice, maxPrice, limit, page, desc);
     }
   }
 }
