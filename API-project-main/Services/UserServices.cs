@@ -8,18 +8,18 @@ namespace Services
 
     public class UserServices : IUserServices
     {
-        IUserRepository _r;
-        public UserServices(IUserRepository i)
+        private readonly IUserRepository _userRepository;
+        public UserServices(IUserRepository userRepository)
         {
-            _r = i;
+            _userRepository = userRepository;
         }
         public  async Task<IEnumerable<User>> GetUsers()
         {
-            return await _r.GetUsers();
+            return await _userRepository.GetUsers();
         }
         public async Task<User?> GetUserById(int id)
         {
-            return await _r.GetUserById(id);
+            return await _userRepository.GetUserById(id);
         }
 
         public async Task<User> AddNewUser(User user)
@@ -31,14 +31,14 @@ namespace Services
             PassWord d = p.getStrengthByPassword(pp);
             if (d.Strength >= 2)
             {
-                return await _r.AddNewUser(user);
+                return await _userRepository.AddNewUser(user);
             }
             return null;
         }
 
         public async Task<User?> Login(User value)
         {
-            return await _r.Login(value);
+            return await _userRepository.Login(value);
         }
         public async Task<User> update(int id, User user)
         {
@@ -49,13 +49,13 @@ namespace Services
             PassWord d = p.getStrengthByPassword(pp);
             if (d.Strength >= 2)
             {
-                return await _r.update(id, user);
+                return await _userRepository.update(id, user);
             }
             return null;
         }
         public void Delete(int id)
         {
-            _r.Delete(id);
+            _userRepository.Delete(id);
         }
 
     }
